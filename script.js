@@ -120,9 +120,9 @@ const EXAMS = {
 ========================= */
 
 let exam = "SSC";
-let subject = "सभी विषय";
+let subject = "All Subjects";
 let count = 10;
-let language = "hi";
+let language = "en";
 let mode = "practice";
 
 let questions = [];
@@ -242,6 +242,10 @@ function addQuestions(examName, subjectName, data) {
 
             answer: q.answer,
             why: q.why,
+            solution: typeof q.solution === "string" ? q.solution : "",
+            steps: Array.isArray(q.steps) ? q.steps.filter(step => typeof step === "string") : [],
+            optionExplanations: Array.isArray(q.optionExplanations) ? q.optionExplanations : [],
+            formula: typeof q.formula === "string" ? q.formula : "",
             year: Number.isInteger(q.year) ? q.year : null,
             source: typeof q.source === "string" ? q.source : "",
             topic: typeof q.topic === "string" ? q.topic : ""
@@ -435,7 +439,7 @@ function initializeExamCards() {
             }
 
             exam = selectedExam;
-            subject = "सभी विषय";
+            subject = "All Subjects";
 
             $("examTitle").textContent =
                 exam + " Preparation";
@@ -467,7 +471,7 @@ function createSubjects() {
     container.innerHTML = "";
 
     const allSubjects = [
-        "सभी विषय",
+        "All Subjects",
         ...EXAMS[exam]
     ];
 
@@ -508,7 +512,7 @@ function getAvailableQuestions() {
         const correctExam = q.exam === exam;
 
         const correctSubject =
-            subject === "सभी विषय" ||
+            subject === "All Subjects" ||
             q.subject === subject;
 
         return correctExam && correctSubject;
@@ -5493,7 +5497,7 @@ function initializeExamCards(){
   const tag=document.createElement("span");tag.className="exam-category";tag.textContent=category;
   const arrow=document.createElement("span");arrow.className="exam-arrow";arrow.textContent="→";
   b.append(icon,title,detail,tag,arrow);
-  b.addEventListener("click",()=>{exam=name;subject="सभी विषय";prepType="mixed";topic="";$("setupTitle").innerHTML=`Prepare for <span>${name}</span>`;createSubjects();updateTopicOptions();updateBankStatus();$("scoringInfo").textContent=(FW_SCORING[name]||{label:"Exam-specific scoring"}).label;showPage("setupPage");});
+  b.addEventListener("click",()=>{exam=name;subject="All Subjects";prepType="mixed";topic="";$("setupTitle").innerHTML=`Prepare for <span>${name}</span>`;createSubjects();updateTopicOptions();updateBankStatus();$("scoringInfo").textContent=(FW_SCORING[name]||{label:"Exam-specific scoring"}).label;showPage("setupPage");});
   grid.appendChild(b);
  });
  filterExamCards("");
@@ -5507,7 +5511,7 @@ function filterExamCards(query){
 }
 function createSubjects(){
  const box=$("subjectOptions");box.innerHTML="";
- ["सभी विषय",...EXAMS[exam]].forEach(name=>{
+ ["All Subjects",...EXAMS[exam]].forEach(name=>{
   const b=document.createElement("button");b.type="button";b.className="choice"+(subject===name?" active":"");b.textContent=name;
   b.addEventListener("click",()=>{subject=name;topic="";createSubjects();updateTopicOptions();updateBankStatus();});box.appendChild(b);
  });
@@ -5515,13 +5519,13 @@ function createSubjects(){
 function updateBankStatus(){const n=getAvailableQuestions().length;const el=$("bankStatus");if(el)el.textContent=n?`${n} questions available in this selection.`:`The ${exam} question bank is not populated yet. This exam is listed and searchable; questions need to be added before a session can start.`;}
 function updateTopicOptions(){
  const wrap=$("topicOptions");if(!wrap)return;wrap.innerHTML="";
- const available=QUESTION_BANK.filter(q=>q.exam===exam&&(subject==="सभी विषय"||q.subject===subject));
+ const available=QUESTION_BANK.filter(q=>q.exam===exam&&(subject==="All Subjects"||q.subject===subject));
  const topics=[...new Set(available.map(q=>q.topic).filter(Boolean))];
  if(!topics.length){wrap.classList.add("hidden");return;}
  wrap.classList.remove("hidden");
  topics.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="choice"+(topic===t?" active":"");b.textContent=t;b.addEventListener("click",()=>{topic=t;updateTopicOptions();});wrap.appendChild(b);});
 }
-function getAvailableQuestions(){return QUESTION_BANK.filter(q=>q.exam===exam&&(subject==="सभी विषय"||q.subject===subject)&&(!topic||q.topic===topic));}
+function getAvailableQuestions(){return QUESTION_BANK.filter(q=>q.exam===exam&&(subject==="All Subjects"||q.subject===subject)&&(!topic||q.topic===topic));}
 function localDayKey(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`;}
 function getStudyStats(){try{return JSON.parse(localStorage.getItem("fwStudyStats")||"{}");}catch{return {};}}
 function renderStudyStats(){const s=getStudyStats(),today=localDayKey();const streak=$("streakDays"),todayEl=$("todayStudyTime"),totalEl=$("totalStudyTime");if(streak)streak.textContent=Number(s.streak||0);if(todayEl)todayEl.textContent=`${Math.floor((s.dailyMinutes?.[today]||0))} min studied today`;if(totalEl)totalEl.textContent=`${Math.floor(s.totalMinutes||0)} min total study time`; }
@@ -5555,7 +5559,18 @@ function renderQuestion(){
   b.addEventListener("click",()=>selectAnswer(i));$("optionList").appendChild(b);
  });
  const exp=$("explanationBox");
- if(answers[current]!==null&&(mode==="practice"||quizFinished)){exp.textContent="Explanation: "+q.why;exp.classList.remove("hidden");}else{exp.textContent="";exp.classList.add("hidden");}
+ if(answers[current]!==null&&(mode==="practice"||quizFinished)){
+  exp.innerHTML="";
+  const heading=document.createElement("strong");heading.className="explanation-heading";heading.textContent="Correct answer";exp.appendChild(heading);
+  const answerLine=document.createElement("p");answerLine.className="explanation-answer";answerLine.textContent=String.fromCharCode(65+q.answer)+". "+opts[q.answer];exp.appendChild(answerLine);
+  const whyHeading=document.createElement("strong");whyHeading.textContent="Why this is correct";exp.appendChild(whyHeading);
+  const whyText=document.createElement("p");whyText.textContent=q.why||"A detailed explanation has not yet been added for this question.";exp.appendChild(whyText);
+  if(q.formula){const formula=document.createElement("p");formula.className="explanation-formula";formula.textContent="Formula / concept: "+q.formula;exp.appendChild(formula);}
+  if(q.solution){const solutionTitle=document.createElement("strong");solutionTitle.textContent="Step-by-step solution";exp.appendChild(solutionTitle);const solution=document.createElement("p");solution.textContent=q.solution;exp.appendChild(solution);}
+  if(q.steps&&q.steps.length){const stepTitle=document.createElement("strong");stepTitle.textContent="Steps";exp.appendChild(stepTitle);const ol=document.createElement("ol");q.steps.forEach(step=>{const li=document.createElement("li");li.textContent=step;ol.appendChild(li);});exp.appendChild(ol);}
+  if(q.optionExplanations&&q.optionExplanations.length){const optTitle=document.createElement("strong");optTitle.textContent="Option review";exp.appendChild(optTitle);const ul=document.createElement("ul");q.optionExplanations.forEach((detail,i)=>{if(typeof detail!=="string"||!detail)return;const li=document.createElement("li");li.textContent=String.fromCharCode(65+i)+". "+detail;ul.appendChild(li);});exp.appendChild(ul);}
+  exp.classList.remove("hidden");
+ }else{exp.innerHTML="";exp.classList.add("hidden");}
  $("prevBtn").disabled=current===0;$("nextBtn").textContent=current===quiz.length-1?"Finish challenge →":"Next challenge →";
  const dots=$("questionDots");dots.innerHTML="";
  quiz.forEach((_,i)=>{const d=document.createElement("button");d.type="button";d.className="question-dot"+(i===current?" active":"")+(answers[i]!==null?" answered":"");d.title=`Question ${i+1}`;d.addEventListener("click",()=>{current=i;renderQuestion();startTimer();});dots.appendChild(d);});
@@ -5580,13 +5595,23 @@ function finishQuiz(){
 }
 function createReview(){
  const list=$("reviewList");list.innerHTML="";
- quiz.forEach((q,i)=>{const item=document.createElement("div");item.className="review-item";const opts=language==="hi"?q.hiOptions:q.enOptions;item.innerHTML=`<b>Q${i+1}. ${language==="hi"?q.hi:q.en}</b><p>Your answer: ${answers[i]===null?"Skipped":opts[answers[i]]}</p><p>Correct answer: ${opts[q.answer]}</p><small>${q.why}</small>`;list.appendChild(item);});
+ quiz.forEach((q,i)=>{
+  const item=document.createElement("div");item.className="review-item";
+  const opts=language==="hi"?q.hiOptions:q.enOptions;
+  const question=document.createElement("b");question.textContent=`Q${i+1}. ${language==="hi"?q.hi:q.en}`;item.appendChild(question);
+  const your=document.createElement("p");your.textContent="Your answer: "+(answers[i]===null?"Skipped":opts[answers[i]]);item.appendChild(your);
+  const correct=document.createElement("p");correct.className="review-correct";correct.textContent="Correct answer: "+opts[q.answer];item.appendChild(correct);
+  const why=document.createElement("p");why.textContent="Explanation: "+(q.why||"Not yet available.");item.appendChild(why);
+  if(q.solution){const sol=document.createElement("p");sol.textContent="Step-by-step solution: "+q.solution;item.appendChild(sol);}
+  if(q.steps&&q.steps.length){const ol=document.createElement("ol");q.steps.forEach(s=>{const li=document.createElement("li");li.textContent=s;ol.appendChild(li);});item.appendChild(ol);}
+  if(q.formula){const f=document.createElement("p");f.textContent="Formula / concept: "+q.formula;item.appendChild(f);}
+  list.appendChild(item);
+ });
  list.classList.add("hidden");
 }
 function initializeButtons(){
  $("examSearch").addEventListener("input",e=>filterExamCards(e.target.value));
  $("clearExamSearch").addEventListener("click",()=>{$("examSearch").value="";filterExamCards("");$("examSearch").focus();});
- document.querySelectorAll("[data-prep]").forEach(b=>b.addEventListener("click",()=>{prepType=b.dataset.prep;topic="";document.querySelectorAll("[data-prep]").forEach(x=>x.classList.toggle("active",x===b));updateTopicOptions();}));
  $("beginBtn").addEventListener("click",()=>showPage("homePage"));
  $("brandHome").addEventListener("click",e=>{e.preventDefault();showPage("homePage");});
  $("setupBack").addEventListener("click",()=>showPage("homePage"));
@@ -5599,11 +5624,10 @@ function initializeButtons(){
  $("languageOptions").addEventListener("click",e=>{const b=e.target.closest("[data-language]");if(!b)return;language=b.dataset.language;document.querySelectorAll("#languageOptions .choice").forEach(x=>x.classList.toggle("active",x===b));});
  document.querySelectorAll(".mode-card[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll(".mode-card[data-mode]").forEach(x=>x.classList.toggle("active",x===b));}));
  $("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;$("soundToggle").textContent=soundOn?"🔊":"🔇";if(soundOn)playTone(700);});
- $("aiFab").addEventListener("click",()=>$("aiPanel").classList.toggle("open"));$("openAiHome").addEventListener("click",()=>$("aiPanel").classList.add("open"));$("closeAi").addEventListener("click",()=>$("aiPanel").classList.remove("open"));
- document.querySelectorAll(".ai-suggestions button").forEach(b=>b.addEventListener("click",()=>{$("aiInput").value=b.dataset.prompt;$("aiInput").focus();}));
- $("aiForm").addEventListener("submit",e=>{e.preventDefault();const input=$("aiInput"),q=input.value.trim();if(!q)return;const u=document.createElement("div");u.className="chat-bubble user";u.textContent=q;$("aiMessages").appendChild(u);const r=document.createElement("div");r.className="chat-bubble bot";r.textContent="Study assistant demo: connect an AI API to enable live AI responses."; $("aiMessages").appendChild(r);input.value="";});
 }
-function initializeApp(){initializeExamCards();initializeButtons();updateTotalPoints();renderStudyStats();$("year").textContent=new Date().getFullYear();showPage("introPage");console.log("Future Warrior loaded. Question bank:",QUESTION_BANK.length);}
+function initializeApp(){initializeExamCards();initializeButtons();updateTotalPoints();renderStudyStats();renderProgressDashboard();$("year").textContent=new Date().getFullYear();showPage("introPage");console.log("Future Warrior loaded. Question bank:",QUESTION_BANK.length);}
+// Opening splash: short branded transition before the intro screen is available.
+window.addEventListener("load",()=>{const splash=document.getElementById("appSplash");if(!splash)return;window.setTimeout(()=>splash.classList.add("is-hidden"),2600);window.setTimeout(()=>splash.remove(),3150);},{once:true});
 /* =========================
    VERIFIED-STYLE ORIGINAL PRACTICE STARTER PACK
    These are original practice questions, NOT labelled as PYQs.
@@ -5669,3 +5693,24 @@ addQuestions("CAT", "Logical Reasoning", [
 
 // Start only after all built-in and starter-pack questions have been loaded.
 initializeApp();
+
+
+/* Free, browser-native PWA installation. No account, API or billing required. */
+(function setupPwaInstall(){
+ let deferredPrompt=null;
+ const button=document.getElementById("installAppBtn");
+ if(!button)return;
+ const isInstalled=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+ const hide=()=>{button.hidden=true;};
+ if(isInstalled()){hide();return;}
+ window.addEventListener("beforeinstallprompt",event=>{
+   event.preventDefault();deferredPrompt=event;button.hidden=false;
+ });
+ button.addEventListener("click",async()=>{
+   if(!deferredPrompt)return;
+   deferredPrompt.prompt();
+   try{await deferredPrompt.userChoice;}catch(err){console.warn("Install prompt closed",err);}
+   deferredPrompt=null;hide();
+ });
+ window.addEventListener("appinstalled",()=>{deferredPrompt=null;hide();});
+})();

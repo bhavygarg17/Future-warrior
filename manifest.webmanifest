@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "Future Warrior \u2013 Exam Challenge Arena",
+  "name": "Future Warrior – Exam Challenge Arena",
   "short_name": "Future Warrior",
-  "description": "Learn, practise and succeed with a positive exam preparation app.",
+  "description": "Free exam preparation, practice tests and local progress tracking.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#f5f7fc",
-  "theme_color": "#1c2b4f",
+  "orientation": "any",
+  "background_color": "#06133e",
+  "theme_color": "#092a78",
   "categories": [
     "education",
     "productivity"
@@ -24,7 +24,13 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

@@ -15,11 +15,19 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div id="appSplash" class="app-splash" role="status" aria-label="Future Warrior is starting">
+    <div class="splash-glow"></div>
+    <img src="assets/future-warrior-logo.png" alt="Future Warrior — Exam Preparation Arena">
+    <div class="splash-title">FUTURE WARRIOR</div>
+    <div class="splash-tagline">Prepare • Practise • Succeed</div>
+    <div class="splash-loader"><span></span></div>
+  </div>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" id="brandHome" aria-label="Future Warrior home"><span class="brand-mark">FW</span><span>FUTURE WARRIOR <small>EXAM CHALLENGE ARENA</small></span></a>
+      <a class="brand" href="#" id="brandHome" aria-label="Future Warrior home"><img class="brand-logo" src="assets/future-warrior-logo.png" alt=""><span>FUTURE WARRIOR <small>EXAM CHALLENGE ARENA</small></span></a>
       <div class="top-actions">
         <span class="points-pill">✦ <b id="pointsValue">0</b> pts</span>
+        <button class="install-app-btn" id="installAppBtn" type="button" hidden>＋ Install App</button>
         <button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Toggle sound">🔊</button>
       </div>
     </header>
@@ -29,7 +37,7 @@
         <div class="intro-orb orb-one"></div><div class="intro-orb orb-two"></div>
         <div class="intro-content">
           <div class="eyebrow">LEARN • PRACTISE • SUCCEED</div>
-          <div class="hero-logo">U</div>
+          <img class="intro-logo" src="assets/future-warrior-logo.png" alt="Future Warrior — Exam Preparation Arena">
           <h1>Train today. <span>Win tomorrow.</span></h1>
           <p>Every challenge you complete builds the knowledge, confidence, and discipline of your future self.</p>
           <button class="primary-btn large" id="beginBtn">Accept the challenge <span>→</span></button>
@@ -42,15 +50,16 @@
           <div><div class="eyebrow">WELCOME, FUTURE WARRIOR</div><h1>Choose your <span>mission</span></h1><p class="muted">Choose an exam. Face the challenge. Earn your progress.</p></div>
           <div class="streak-card"><span>🔥 <b id="streakDays">0</b> day streak</span><b id="todayStudyTime">0 min studied today</b><small id="totalStudyTime">0 min total study time</small></div>
         </div>
+        <div class="home-artwork-panel">
+          <img src="assets/future-warrior-exam-panels.webp" alt="Future Warrior exam challenge arena and study sections" loading="lazy">
+          <div><b>One goal. Many paths.</b><span>Choose your exam and build your future step by step.</span></div>
+        </div>
         <div class="section-heading"><h2>Find your exam</h2><span class="muted" id="examCountLabel">Explore learning tracks</span></div>
         <div class="exam-search-wrap"><span class="search-symbol">⌕</span><input id="examSearch" type="search" placeholder="Search exam: NEET, CAT, JEE, SSC..." autocomplete="off" aria-label="Search exams"><button id="clearExamSearch" type="button" aria-label="Clear search">×</button></div>
         <div class="search-hint">Search by exam name or category. Select a card to open its preparation options.</div>
         <div id="examGrid" class="exam-grid"></div>
         <div id="noExamResults" class="no-results hidden">No matching exam found. Try another exam name.</div>
-        <div class="home-bottom">
-          <div><div class="eyebrow">NEED A HAND?</div><h2>Meet your AI Study Assistant</h2><p class="muted">Get help with concepts, explanations, and study guidance.</p></div>
-          <button class="secondary-btn" id="openAiHome">Ask AI <span>↗</span></button>
-        </div>
+        <div class="motivation-strip"><img src="assets/future-warrior-motivation.webp" alt="Study smart, aim high and keep going" loading="lazy"><div><b>Study smart. Dream big.</b><span>Consistency beats perfection. One question at a time.</span></div></div>
       </section>
 
       <section id="setupPage" class="page narrow-page">
@@ -61,9 +70,6 @@
         <div class="setup-card">
           <label class="field-label">Choose subject</label>
           <div id="subjectOptions" class="choice-grid"></div>
-          <label class="field-label">Preparation type</label>
-          <div class="mode-grid prep-type-grid"><button class="mode-card active" data-prep="mixed"><b>📚 Subject practice</b><small>Practise questions from the selected subject</small></button><button class="mode-card" data-prep="topic"><b>🎯 Topic practice</b><small>Choose a focused topic when available</small></button></div>
-          <div id="topicOptions" class="choice-grid hidden"></div>
           <p id="bankStatus" class="data-note" aria-live="polite"></p>
           <label class="field-label">Question limit</label>
           <div class="choice-row" id="countOptions">
@@ -74,6 +80,7 @@
           <label class="field-label">Session mode</label>
           <div class="mode-grid"><button class="mode-card active" data-mode="practice"><b>📘 Practice</b><small>See explanations after answering</small></button><button class="mode-card" data-mode="test"><b>⏱ Test</b><small>Review answers after submission</small></button></div>
           <p class="data-note">Previous-year questions show their year only when the paper year is verified. Unverified practice questions are labelled clearly.</p><div class="session-info"><span>⏱ 30 seconds per question</span><span id="scoringInfo">Exam-style scoring applies</span></div>
+          <div class="prep-inspiration"><img src="assets/future-warrior-achievement.webp" alt="Future Warrior achievement and encouragement artwork" loading="lazy"><span>Stay focused. Your next win starts here.</span></div>
           <button class="primary-btn full" id="startQuizBtn">Start session <span>→</span></button>
         </div>
       </section>
@@ -84,6 +91,7 @@
         <div class="progress-track"><div id="progressBar"></div></div>
         <div class="question-meta"><span id="questionCounter">Question 1 of 10</span><span id="questionPoints">+10 / −2</span></div>
         <article class="question-card">
+          <div class="question-companion"><img src="assets/future-warrior-study-helper.webp" alt="Future Warrior study mascot" loading="lazy"><span>Think clearly • Choose wisely</span></div>
           <div class="question-tag">YOUR NEXT CHALLENGE</div>
           <h2 id="questionText">Question text</h2>
           <div id="optionList" class="option-list"></div>
@@ -95,6 +103,7 @@
 
       <section id="resultPage" class="page narrow-page">
         <div class="result-hero"><div class="result-icon">✦</div><div class="eyebrow">CHALLENGE COMPLETED</div><h1 id="resultTitle">Well done!</h1><p class="muted" id="resultSubtitle">Every attempt makes you stronger. Keep moving forward.</p></div>
+        <div class="result-artwork"><img src="assets/future-warrior-achievement.webp" alt="Keep going, Future Warrior" loading="lazy"></div>
         <div class="score-card"><small>YOUR SCORE</small><div class="score-number" id="scoreValue">0</div><div class="score-total" id="scoreTotal">out of 0</div></div>
         <div class="stats-grid"><div class="stat-card"><b id="correctValue">0</b><small>Correct</small></div><div class="stat-card"><b id="wrongValue">0</b><small>Incorrect</small></div><div class="stat-card"><b id="skippedValue">0</b><small>Skipped</small></div><div class="stat-card"><b id="accuracyValue">0%</b><small>Accuracy</small></div></div>
         <div class="result-actions"><button class="primary-btn full" id="reviewBtn">Review answers</button><button class="secondary-btn full" id="retryBtn">Try another session</button></div>
@@ -105,13 +114,22 @@
         <div class="eyebrow">YOUR JOURNEY</div>
         <h1>Your progress, <span>your power.</span></h1>
         <p class="muted">Small steps every day build strong futures. Keep showing up for yourself.</p>
-        <div class="progress-welcome"><img src="assets/ai-study-robot.png" alt="Friendly study assistant" loading="lazy"><div><b>You're building a habit!</b><p>Every practice session is a step forward. Focus on learning, not perfection.</p></div></div>
+        <div class="progress-welcome"><img src="assets/future-warrior-study-group.webp" alt="Students preparing together" loading="lazy"><div><b>You're building a habit!</b><p>Every practice session is a step forward. Focus on learning, not perfection.</p></div></div>
         <div class="progress-stats-grid">
           <div class="progress-stat"><span>🔥</span><small>Current streak</small><b id="progressStreak">0 days</b></div>
           <div class="progress-stat"><span>⏱️</span><small>Study today</small><b id="progressToday">0 min</b></div>
           <div class="progress-stat"><span>📚</span><small>Total study time</small><b id="progressTotal">0 min</b></div>
           <div class="progress-stat"><span>⭐</span><small>Points earned</small><b id="progressPoints">0 pts</b></div>
         </div>
+        <div class="progress-stats-grid detailed-stats">
+          <div class="progress-stat"><span>📝</span><small>Total attempts</small><b id="attemptCount">0</b></div>
+          <div class="progress-stat"><span>🎯</span><small>Average accuracy</small><b id="averageAccuracy">0%</b></div>
+          <div class="progress-stat"><span>🏆</span><small>Highest score</small><b id="highestScore">0</b></div>
+          <div class="progress-stat"><span>📅</span><small>Weekly attempts</small><b id="weeklyAttempts">0</b></div>
+        </div>
+        <div class="progress-detail-card"><h2>Recent attempts</h2><div id="attemptHistory" class="attempt-history"><p class="muted">Your completed sessions will appear here.</p></div></div>
+        <div class="progress-detail-card"><h2>Subject performance</h2><div id="subjectPerformance" class="performance-list"><p class="muted">Complete a session to see your subject performance.</p></div></div>
+        <div class="local-data-note">🔒 Your progress is saved on this device only. It does not automatically sync to another phone or computer.</div>
         <div class="encourage-card"><div class="encourage-spark">✦</div><h2>Progress over perfection.</h2><p>You don't need to study for hours at once. Start with one topic, one question, one good effort.</p><button class="primary-btn" id="progressPracticeBtn">Continue learning →</button></div>
       </section>
     </main>
@@ -119,20 +137,11 @@
     <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
       <button class="nav-item active" data-nav="homePage"><span>⌂</span><small>Exams</small></button>
       <button class="nav-item" data-nav="progressPage"><span>▥</span><small>Progress</small></button>
-      <button class="nav-item" id="navAi"><span>✦</span><small>Ask AI</small></button>
     </nav>
 
     <footer><span>© <span id="year"></span> Future Warrior</span><span>Prepare with purpose. Succeed with confidence.</span></footer>
   </div>
 
-  <button class="ai-fab" id="aiFab" aria-label="Open AI assistant">✦ <span>AI Help</span></button>
-  <aside id="aiPanel" class="ai-panel" aria-label="Future Warrior Study Assistant">
-    <div class="ai-header"><div><span class="ai-avatar">✦</span><b>Future Warrior Study Assistant</b><small>Your learning companion</small></div><button id="closeAi" class="icon-btn" aria-label="Close assistant">×</button></div>
-    <div id="aiMessages" class="ai-messages"><div class="chat-bubble bot">Hi! I'm your Future Warrior study assistant. Ask me to explain a concept, solve a practice question, or suggest a study plan.</div></div>
-    <div class="ai-suggestions"><button data-prompt="Explain photosynthesis in simple words">Explain a concept</button><button data-prompt="Give me a 7-day study plan">Study plan</button></div>
-    <form id="aiForm" class="ai-form"><input id="aiInput" autocomplete="off" placeholder="Ask your study question..." maxlength="1000"><button type="submit" aria-label="Send">➤</button></form>
-    <div class="ai-footnote" id="aiStatus">Demo helper active · Connect an AI API for live answers</div>
-  </aside>
   <script src="script.js"></script>
   <script>
   (function(){
@@ -151,9 +160,8 @@
       if(id==='progressPage')refreshProgress();
     };
     document.querySelectorAll('.nav-item[data-nav]').forEach(b=>b.addEventListener('click',()=>window.showPage(b.dataset.nav)));
-    document.getElementById('navAi').addEventListener('click',()=>{document.getElementById('aiPanel').classList.add('open');});
     document.getElementById('progressPracticeBtn').addEventListener('click',()=>window.showPage('homePage'));
-    if('serviceWorker' in navigator && location.protocol!=='file:') window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+    if('serviceWorker' in navigator && location.protocol!=='file:') window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('PWA registration failed',err)));
   })();
   </script>
 </body>
