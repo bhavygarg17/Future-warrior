@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1c2b4f">
+  <meta name="description" content="A positive, student-friendly exam preparation and practice app.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Future Warrior | Exam Challenge Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brandHome" aria-label="Future Warrior home"><span class="brand-mark">FW</span><span>FUTURE WARRIOR <small>EXAM CHALLENGE ARENA</small></span></a>
+      <div class="top-actions">
+        <span class="points-pill">✦ <b id="pointsValue">0</b> pts</span>
+        <button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="introPage" class="page intro-page active">
+        <div class="intro-orb orb-one"></div><div class="intro-orb orb-two"></div>
+        <div class="intro-content">
+          <div class="eyebrow">LEARN • PRACTISE • SUCCEED</div>
+          <div class="hero-logo">U</div>
+          <h1>Train today. <span>Win tomorrow.</span></h1>
+          <p>Every challenge you complete builds the knowledge, confidence, and discipline of your future self.</p>
+          <button class="primary-btn large" id="beginBtn">Accept the challenge <span>→</span></button>
+          <div class="intro-note">Your effort today. Your success tomorrow. Become a Future Warrior.</div>
+        </div>
+      </section>
+
+      <section id="homePage" class="page">
+        <div class="welcome-row">
+          <div><div class="eyebrow">WELCOME, FUTURE WARRIOR</div><h1>Choose your <span>mission</span></h1><p class="muted">Choose an exam. Face the challenge. Earn your progress.</p></div>
+          <div class="streak-card"><span>🔥 <b id="streakDays">0</b> day streak</span><b id="todayStudyTime">0 min studied today</b><small id="totalStudyTime">0 min total study time</small></div>
+        </div>
+        <div class="section-heading"><h2>Find your exam</h2><span class="muted" id="examCountLabel">Explore learning tracks</span></div>
+        <div class="exam-search-wrap"><span class="search-symbol">⌕</span><input id="examSearch" type="search" placeholder="Search exam: NEET, CAT, JEE, SSC..." autocomplete="off" aria-label="Search exams"><button id="clearExamSearch" type="button" aria-label="Clear search">×</button></div>
+        <div class="search-hint">Search by exam name or category. Select a card to open its preparation options.</div>
+        <div id="examGrid" class="exam-grid"></div>
+        <div id="noExamResults" class="no-results hidden">No matching exam found. Try another exam name.</div>
+        <div class="home-bottom">
+          <div><div class="eyebrow">NEED A HAND?</div><h2>Meet your AI Study Assistant</h2><p class="muted">Get help with concepts, explanations, and study guidance.</p></div>
+          <button class="secondary-btn" id="openAiHome">Ask AI <span>↗</span></button>
+        </div>
+      </section>
+
+      <section id="setupPage" class="page narrow-page">
+        <button class="back-btn" id="setupBack">← Back to exams</button>
+        <div class="eyebrow">PREPARE FOR YOUR NEXT CHALLENGE</div>
+        <h1 id="setupTitle">Set up your <span>practice</span></h1>
+        <p class="muted">Set your challenge and take one more step towards your goal.</p>
+        <div class="setup-card">
+          <label class="field-label">Choose subject</label>
+          <div id="subjectOptions" class="choice-grid"></div>
+          <label class="field-label">Preparation type</label>
+          <div class="mode-grid prep-type-grid"><button class="mode-card active" data-prep="mixed"><b>📚 Subject practice</b><small>Practise questions from the selected subject</small></button><button class="mode-card" data-prep="topic"><b>🎯 Topic practice</b><small>Choose a focused topic when available</small></button></div>
+          <div id="topicOptions" class="choice-grid hidden"></div>
+          <p id="bankStatus" class="data-note" aria-live="polite"></p>
+          <label class="field-label">Question limit</label>
+          <div class="choice-row" id="countOptions">
+            <button class="choice active" data-count="10">10</button><button class="choice" data-count="20">20</button><button class="choice" data-count="50">50</button><button class="choice" data-count="100">100</button><button class="choice" data-count="all">All available</button>
+          </div>
+          <label class="field-label">Language</label>
+          <div class="choice-row" id="languageOptions"><button class="choice active" data-language="en">English</button><button class="choice" data-language="hi">हिन्दी</button></div>
+          <label class="field-label">Session mode</label>
+          <div class="mode-grid"><button class="mode-card active" data-mode="practice"><b>📘 Practice</b><small>See explanations after answering</small></button><button class="mode-card" data-mode="test"><b>⏱ Test</b><small>Review answers after submission</small></button></div>
+          <p class="data-note">Previous-year questions show their year only when the paper year is verified. Unverified practice questions are labelled clearly.</p><div class="session-info"><span>⏱ 30 seconds per question</span><span id="scoringInfo">Exam-style scoring applies</span></div>
+          <button class="primary-btn full" id="startQuizBtn">Start session <span>→</span></button>
+        </div>
+      </section>
+
+      <section id="quizPage" class="page quiz-page">
+        <div class="quiz-topline"><button class="back-btn" id="quitQuizBtn">← Exit</button><div class="quiz-timers"><div class="timer-pill" title="Time left for this question">⏳ <span id="timer">00:30</span></div><div class="timer-pill elapsed-pill" title="Total time in this session">Study time <span id="sessionElapsed">00:00</span></div></div></div>
+        <div class="quiz-meta"><span id="quizExamLabel">Exam</span><span id="quizSubjectLabel">Subject</span></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div class="question-meta"><span id="questionCounter">Question 1 of 10</span><span id="questionPoints">+10 / −2</span></div>
+        <article class="question-card">
+          <div class="question-tag">YOUR NEXT CHALLENGE</div>
+          <h2 id="questionText">Question text</h2>
+          <div id="optionList" class="option-list"></div>
+          <div id="explanationBox" class="explanation-box hidden"></div>
+        </article>
+        <div class="quiz-controls"><button class="secondary-btn" id="prevBtn">← Previous</button><button class="primary-btn" id="nextBtn">Next question →</button></div>
+        <div class="question-dots" id="questionDots"></div>
+      </section>
+
+      <section id="resultPage" class="page narrow-page">
+        <div class="result-hero"><div class="result-icon">✦</div><div class="eyebrow">CHALLENGE COMPLETED</div><h1 id="resultTitle">Well done!</h1><p class="muted" id="resultSubtitle">Every attempt makes you stronger. Keep moving forward.</p></div>
+        <div class="score-card"><small>YOUR SCORE</small><div class="score-number" id="scoreValue">0</div><div class="score-total" id="scoreTotal">out of 0</div></div>
+        <div class="stats-grid"><div class="stat-card"><b id="correctValue">0</b><small>Correct</small></div><div class="stat-card"><b id="wrongValue">0</b><small>Incorrect</small></div><div class="stat-card"><b id="skippedValue">0</b><small>Skipped</small></div><div class="stat-card"><b id="accuracyValue">0%</b><small>Accuracy</small></div></div>
+        <div class="result-actions"><button class="primary-btn full" id="reviewBtn">Review answers</button><button class="secondary-btn full" id="retryBtn">Try another session</button></div>
+        <div id="reviewList" class="review-list hidden"></div>
+      </section>
+
+      <section id="progressPage" class="page narrow-page progress-page">
+        <div class="eyebrow">YOUR JOURNEY</div>
+        <h1>Your progress, <span>your power.</span></h1>
+        <p class="muted">Small steps every day build strong futures. Keep showing up for yourself.</p>
+        <div class="progress-welcome"><img src="assets/ai-study-robot.png" alt="Friendly study assistant" loading="lazy"><div><b>You're building a habit!</b><p>Every practice session is a step forward. Focus on learning, not perfection.</p></div></div>
+        <div class="progress-stats-grid">
+          <div class="progress-stat"><span>🔥</span><small>Current streak</small><b id="progressStreak">0 days</b></div>
+          <div class="progress-stat"><span>⏱️</span><small>Study today</small><b id="progressToday">0 min</b></div>
+          <div class="progress-stat"><span>📚</span><small>Total study time</small><b id="progressTotal">0 min</b></div>
+          <div class="progress-stat"><span>⭐</span><small>Points earned</small><b id="progressPoints">0 pts</b></div>
+        </div>
+        <div class="encourage-card"><div class="encourage-spark">✦</div><h2>Progress over perfection.</h2><p>You don't need to study for hours at once. Start with one topic, one question, one good effort.</p><button class="primary-btn" id="progressPracticeBtn">Continue learning →</button></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
+      <button class="nav-item active" data-nav="homePage"><span>⌂</span><small>Exams</small></button>
+      <button class="nav-item" data-nav="progressPage"><span>▥</span><small>Progress</small></button>
+      <button class="nav-item" id="navAi"><span>✦</span><small>Ask AI</small></button>
+    </nav>
+
+    <footer><span>© <span id="year"></span> Future Warrior</span><span>Prepare with purpose. Succeed with confidence.</span></footer>
+  </div>
+
+  <button class="ai-fab" id="aiFab" aria-label="Open AI assistant">✦ <span>AI Help</span></button>
+  <aside id="aiPanel" class="ai-panel" aria-label="Future Warrior Study Assistant">
+    <div class="ai-header"><div><span class="ai-avatar">✦</span><b>Future Warrior Study Assistant</b><small>Your learning companion</small></div><button id="closeAi" class="icon-btn" aria-label="Close assistant">×</button></div>
+    <div id="aiMessages" class="ai-messages"><div class="chat-bubble bot">Hi! I'm your Future Warrior study assistant. Ask me to explain a concept, solve a practice question, or suggest a study plan.</div></div>
+    <div class="ai-suggestions"><button data-prompt="Explain photosynthesis in simple words">Explain a concept</button><button data-prompt="Give me a 7-day study plan">Study plan</button></div>
+    <form id="aiForm" class="ai-form"><input id="aiInput" autocomplete="off" placeholder="Ask your study question..." maxlength="1000"><button type="submit" aria-label="Send">➤</button></form>
+    <div class="ai-footnote" id="aiStatus">Demo helper active · Connect an AI API for live answers</div>
+  </aside>
+  <script src="script.js"></script>
+  <script>
+  (function(){
+    const nav=document.getElementById('bottomNav');
+    const originalShowPage=window.showPage;
+    function refreshProgress(){
+      let s={};try{s=JSON.parse(localStorage.getItem('fwStudyStats')||'{}')}catch(e){}
+      const today=new Date(),key=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+      const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+      put('progressStreak',(s.streak||0)+' days');put('progressToday',Math.floor((s.dailyMinutes||{})[key]||0)+' min');put('progressTotal',Math.floor(s.totalMinutes||0)+' min');put('progressPoints',(localStorage.getItem('futureWarriorPoints')||'0')+' pts');
+    }
+    window.showPage=function(id){
+      if(typeof originalShowPage==='function') originalShowPage(id);
+      if(nav){nav.classList.toggle('visible',id==='homePage'||id==='progressPage');}
+      document.querySelectorAll('.nav-item[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));
+      if(id==='progressPage')refreshProgress();
+    };
+    document.querySelectorAll('.nav-item[data-nav]').forEach(b=>b.addEventListener('click',()=>window.showPage(b.dataset.nav)));
+    document.getElementById('navAi').addEventListener('click',()=>{document.getElementById('aiPanel').classList.add('open');});
+    document.getElementById('progressPracticeBtn').addEventListener('click',()=>window.showPage('homePage'));
+    if('serviceWorker' in navigator && location.protocol!=='file:') window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+  })();
+  </script>
+</body>
+</html>
