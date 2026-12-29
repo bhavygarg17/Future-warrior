@@ -1,10 +1,8 @@
-const CACHE_NAME = "future-warrior-pwa-v4";
+const CACHE_NAME = "future-warrior-pwa-v6";
 const APP_SHELL = [
-  "./", "./index.html", "./style.css", "./script.js", "./manifest.webmanifest",
+  "./", "./index.html", "./style.css", "./script.js", "./enhancements.css", "./enhancements.js", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png",
-  "./assets/future-warrior-logo.png", "./assets/future-warrior-students.png",
-  "./assets/future-warrior-hero.png", "./assets/future-warrior-visual-pack-1.png",
-  "./assets/future-warrior-visual-pack-2.png",
+  "./assets/future-warrior-logo.png", "./assets/future-warrior-hero.png",
   "./assets/future-warrior-motivation.webp", "./assets/future-warrior-study-group.webp",
   "./assets/future-warrior-achievement.webp", "./assets/future-warrior-exam-panels.webp",
   "./assets/future-warrior-study-helper.webp"

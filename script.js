@@ -5627,7 +5627,7 @@ function initializeButtons(){
 }
 function initializeApp(){initializeExamCards();initializeButtons();updateTotalPoints();renderStudyStats();renderProgressDashboard();$("year").textContent=new Date().getFullYear();showPage("introPage");console.log("Future Warrior loaded. Question bank:",QUESTION_BANK.length);}
 // Opening splash: short branded transition before the intro screen is available.
-window.addEventListener("load",()=>{const splash=document.getElementById("appSplash");if(!splash)return;window.setTimeout(()=>splash.classList.add("is-hidden"),2600);window.setTimeout(()=>splash.remove(),3150);},{once:true});
+window.addEventListener("load",()=>{const splash=document.getElementById("appSplash");if(!splash)return;window.setTimeout(()=>splash.classList.add("is-hidden"),3000);window.setTimeout(()=>splash.remove(),3450);},{once:true});
 /* =========================
    VERIFIED-STYLE ORIGINAL PRACTICE STARTER PACK
    These are original practice questions, NOT labelled as PYQs.
