@@ -1,25 +1,15 @@
-# Future Warrior — Exam Preparation Arena
+# Future Warrior – Complete Website v4
 
-A mobile-friendly exam preparation PWA with a blue-purple-white interface.
+This is a full replacement ZIP for the existing GitHub Pages website. Upload all files and folders to the repository root, preserving the `assets/` folder structure.
 
-## Included sections
-- Home and exam practice
-- Test Arena
-- Notes: Full Notes and Short Notes under one library
-- PYQ Library organised by course and year
-- Progress dashboard with line/bar analytics
-- Profile menu
+## v4 updates
+- Replaced warm/skin/orange styling with a clean blue + white palette.
+- Added detailed course guide overlays for all 31 course tracks already present in the app.
+- Added eligibility overview, exam pattern, syllabus topics, student checklist, official portal link and downloadable course-guide PDF for each course.
+- Added verified 2027 dates where official calendars/bulletins were available as of 30 December 2026; other dates are explicitly marked for official verification rather than guessed.
+- Home course cards open course information, not the test setup. Tests are launched from Test Arena.
 
-## Notes folder structure
-Course → Full Notes / Short Notes → Subject → Chapter structure.
-Full Notes also supports A–Z chapter index and topic folders. Short Notes are chapter-wise.
+## Important
+Course information is an educational overview, not an official notification. Eligibility, age limits, syllabus, dates and selection rules can change by exam/post/category. Always check the linked official portal and current notification.
 
-## PYQ folder structure
-Course → Year → PYQ notes/files.
-
-The folder navigation is prepared for future uploads. Actual notes and PYQ material are not included yet.
-
-## Deployment
-Upload the files and folders from this package to the root of the existing GitHub Pages repository, preserving the `assets/` folder. See `UPDATE-INSTRUCTIONS.txt` for phone-friendly steps.
-
-Progress is stored locally in the browser/device and does not automatically sync between devices.
+The website stores profile and progress locally in the browser on the device.

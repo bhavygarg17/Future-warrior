@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#342d91">
+  <meta name="theme-color" content="#286bd6">
   <meta name="description" content="A positive, student-friendly exam preparation and practice app.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,8 +28,9 @@
       <a class="brand" href="#" id="brandHome" aria-label="Future Warrior home"><img class="brand-logo" src="assets/future-warrior-logo.png" alt=""><span>FUTURE WARRIOR <small>EXAM CHALLENGE ARENA</small></span></a>
       <div class="top-actions">
         <span class="points-pill">✦ <b id="pointsValue">0</b> pts</span>
+        <span class="header-streak" title="Your current study streak">🔥 <b id="headerStreak">0</b><small>day streak</small></span>
         <button class="install-app-btn" id="installAppBtn" type="button" hidden>＋ Install App</button>
-        <button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+        <button class="icon-btn sound-toggle" id="soundToggle" aria-label="Turn sound on" title="Sound off">🔇</button>
       </div>
     </header>
 
@@ -40,9 +41,9 @@
           <div class="eyebrow">LEARN • PRACTISE • SUCCEED</div>
           <img class="intro-logo" src="assets/future-warrior-logo.png" alt="Future Warrior — Exam Preparation Arena">
           <h1>Train today. <span>Win tomorrow.</span></h1>
-          <p>Every challenge you complete builds the knowledge, confidence, and discipline of your future self.</p>
+          <p>Build your focus, strengthen your skills, and move one step closer to your dream.</p>
           <button class="primary-btn large" id="beginBtn">Accept the challenge <span>→</span></button>
-          <div class="intro-note">Your effort today. Your success tomorrow. Become a Future Warrior.</div>
+          <div class="intro-note">Your effort today. Your success tomorrow. One mission at a time.</div>
         </div>
       </section>
 
@@ -144,6 +145,7 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="course-content.js"></script>
   <script src="enhancements.js"></script>
   <script>
   (function(){
@@ -166,5 +168,7 @@
     if('serviceWorker' in navigator && location.protocol!=='file:') window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('PWA registration failed',err)));
   })();
   </script>
+  <script src="course-access.js"></script>
+  <script src="course-guide.js"></script>
 </body>
 </html>

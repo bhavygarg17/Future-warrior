@@ -5490,7 +5490,7 @@ function initializeExamCards(){
  const names=Object.keys(EXAMS);
  names.forEach(name=>{
   const [ico,desc,category]=EXAM_DETAILS[name]||["📘","Exam preparation","Other"];
-  const b=document.createElement("button");b.type="button";b.className="exam-card";b.dataset.examSearch=(name+" "+desc+" "+category).toLowerCase();
+  const b=document.createElement("button");b.type="button";b.className="exam-card";b.dataset.examName=name;b.dataset.examSearch=(name+" "+desc+" "+category).toLowerCase();
   const title=document.createElement("span");title.className="exam-name";title.textContent=name;
   const icon=document.createElement("span");icon.className="exam-icon";icon.textContent=ico;
   const detail=document.createElement("span");detail.className="exam-desc";detail.textContent=desc;
@@ -5529,7 +5529,7 @@ function getAvailableQuestions(){return QUESTION_BANK.filter(q=>q.exam===exam&&(
 function localDayKey(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`;}
 function getStudyStats(){try{return JSON.parse(localStorage.getItem("fwStudyStats")||"{}");}catch{return {};}}
 function renderStudyStats(){const s=getStudyStats(),today=localDayKey();const streak=$("streakDays"),todayEl=$("todayStudyTime"),totalEl=$("totalStudyTime");if(streak)streak.textContent=Number(s.streak||0);if(todayEl)todayEl.textContent=`${Math.floor((s.dailyMinutes?.[today]||0))} min studied today`;if(totalEl)totalEl.textContent=`${Math.floor(s.totalMinutes||0)} min total study time`; }
-function recordStudySession(){if(!sessionStartedAt)return;const elapsed=Math.max(0,Math.floor((Date.now()-sessionStartedAt)/1000));sessionStartedAt=0;clearInterval(sessionClockInterval);sessionClockInterval=null;const s=getStudyStats(),today=localDayKey(),yesterday=localDayKey(new Date(Date.now()-86400000));const minutes=Math.max(1,Math.round(elapsed/60));s.dailyMinutes=s.dailyMinutes||{};s.dailyMinutes[today]=(s.dailyMinutes[today]||0)+minutes;s.totalMinutes=(s.totalMinutes||0)+minutes;if(s.lastStudyDate!==today){s.streak=s.lastStudyDate===yesterday?(s.streak||0)+1:1;s.lastStudyDate=today;}localStorage.setItem("fwStudyStats",JSON.stringify(s));renderStudyStats();}
+function recordStudySession(){if(!sessionStartedAt)return;const elapsed=Math.max(0,Math.floor((Date.now()-sessionStartedAt)/1000));sessionStartedAt=0;clearInterval(sessionClockInterval);sessionClockInterval=null;const s=getStudyStats(),today=localDayKey(),yesterday=localDayKey(new Date(Date.now()-86400000));const minutes=Math.max(1,Math.round(elapsed/60));s.dailyMinutes=s.dailyMinutes||{};s.dailyMinutes[today]=(s.dailyMinutes[today]||0)+minutes;s.totalMinutes=(s.totalMinutes||0)+minutes;if(s.lastStudyDate!==today){s.streak=s.lastStudyDate===yesterday?(s.streak||0)+1:1;s.lastStudyDate=today;}localStorage.setItem("fwStudyStats",JSON.stringify(s));renderStudyStats();const hs=$("headerStreak");if(hs)hs.textContent=Number(s.streak||0);}
 function startSessionClock(){sessionStartedAt=Date.now();clearInterval(sessionClockInterval);const el=$("sessionElapsed");const update=()=>{if(!sessionStartedAt||!el)return;const sec=Math.floor((Date.now()-sessionStartedAt)/1000);el.textContent=`${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;};update();sessionClockInterval=setInterval(update,1000);}
 function startQuiz(){
  clearInterval(timerInterval);
@@ -5623,7 +5623,7 @@ function initializeButtons(){
  $("countOptions").addEventListener("click",e=>{const b=e.target.closest("[data-count]");if(!b)return;count=b.dataset.count==="all"?"all":Number(b.dataset.count);document.querySelectorAll("#countOptions .choice").forEach(x=>x.classList.toggle("active",x===b));});
  $("languageOptions").addEventListener("click",e=>{const b=e.target.closest("[data-language]");if(!b)return;language=b.dataset.language;document.querySelectorAll("#languageOptions .choice").forEach(x=>x.classList.toggle("active",x===b));});
  document.querySelectorAll(".mode-card[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll(".mode-card[data-mode]").forEach(x=>x.classList.toggle("active",x===b));}));
- $("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;$("soundToggle").textContent=soundOn?"🔊":"🔇";if(soundOn)playTone(700);});
+ if($("soundToggle")){ $("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;$("soundToggle").textContent=soundOn?"🔊":"🔇";$("soundToggle").setAttribute("aria-label",soundOn?"Turn sound off":"Turn sound on");$("soundToggle").title=soundOn?"Sound on":"Sound off";if(soundOn)playTone(700);}); }
 }
 function initializeApp(){initializeExamCards();initializeButtons();updateTotalPoints();renderStudyStats();renderProgressDashboard();$("year").textContent=new Date().getFullYear();showPage("introPage");console.log("Future Warrior loaded. Question bank:",QUESTION_BANK.length);}
 // Opening splash: short branded transition before the intro screen is available.

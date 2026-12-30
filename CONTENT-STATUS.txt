@@ -1,0 +1,11 @@
+FUTURE WARRIOR — CONTENT BATCH 1
+
+Included:
+- Real syllabus chapter catalogue for SSC CGL, RRB NTPC Graduate, IBPS PO, UP Police Constable and UPSC CSE.
+- Course > Full Notes / Short Notes > Subject > named Chapter navigation.
+- Topic-wise detailed note pages with a small initial authored topic-note set.
+- Short-note reading view reuses the chapter's concise revision format.
+- Official PYQs are deliberately not fabricated. Year folders are ready for verified papers.
+
+Important:
+This is the first content batch, not a claim that every topic has a complete textbook-length note or 100 verified PYQs. Full topic coverage and question banks must be authored and checked in subsequent batches. Exam-specific syllabus can vary by post/notification; use the relevant official notice as final authority.
