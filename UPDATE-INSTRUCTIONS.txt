@@ -1,0 +1,29 @@
+FUTURE WARRIOR — SMOOTH FOLDERS + INSTALL ICON UPDATE
+
+This is an incremental update for the existing Future Warrior GitHub Pages repository.
+It assumes the 31-course library update has already been applied.
+
+REPLACE these files in the repository root:
+- index.html
+- enhancements.js
+- enhancements.css
+- service-worker.js
+- icon-192.png
+- icon-512.png
+
+Do not delete the assets/ folder or existing course-content.js, course-guide.js,
+course-access.js, script.js, style.css, or manifest.webmanifest.
+
+What changed:
+- Removed the notes-library PDF download/print control.
+- Removed the home course-guide PDF download feature.
+- Rebuilt the install icons from the Future Warrior artwork in the supplied screenshot.
+- Updated the service-worker cache version and added course-content.js to the offline app shell.
+- Added reduced-motion support, smoother navigation/press feedback and visible keyboard focus.
+
+After uploading, open the live site once while online and refresh it. If the old icon
+still appears, remove the old home-screen shortcut and install the updated PWA again.
+
+Content note: the existing 31-course folder catalogue remains in place. Not every chapter
+has fully authored textbook-length notes yet. PYQ folders remain clearly marked until
+verified papers are added; no past papers have been invented.

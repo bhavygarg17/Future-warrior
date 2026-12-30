@@ -1,6 +1,6 @@
-const CACHE_NAME = "future-warrior-v4";
+const CACHE_NAME = "future-warrior-v5";
 const APP_SHELL = [
-  "./", "./index.html", "./style.css", "./script.js", "./enhancements.css", "./enhancements.js", "./course-access.js", "./course-guide.js", "./manifest.webmanifest",
+  "./", "./index.html", "./style.css", "./script.js", "./enhancements.css", "./enhancements.js", "./course-access.js", "./course-guide.js", "./course-content.js", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png",
   "./assets/future-warrior-logo.png", "./assets/future-warrior-hero.png",
   "./assets/future-warrior-motivation.webp", "./assets/future-warrior-study-group.webp",
